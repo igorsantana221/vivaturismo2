@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<!-- VIVA Viagens — site -->
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>VIVA Viagens — Agência de Viagens</title>
+  <meta name="claude:search" content="Site de uma agência de viagens com um seletor de destinos que troca a foto recortada, a palavra gigante e a cor do site inteiro. Ao rolar, um aviãozinho segue uma rota pontilhada e pousa nos cartões de pacotes. No fim há uma seção para montar a viagem e chamar no WhatsApp. Landing page de turismo, colorida e animada.">
+
+  <meta name="description" content="VIVA Viagens: escolha o destino e a gente encontra o melhor preço. Atendimento personalizado, parcelamento e suporte durante a viagem.">
+  <meta name="theme-color" content="#10285a">
+  <script>document.documentElement.classList.add("js");</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@700&family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilo.css">
+  <link rel="preload" as="image" href="img/aviao.webp">
+  <link rel="icon" href="img/logo.jpg">
+</head>
+<body data-destino="viva">
+
+<nav class="menu" aria-label="Principal">
+  <a class="marca" href="#topo"><img src="img/logo.jpg" alt="VIVA Viagens" width="44" height="44"><span>VIVA <small>Viagens</small></span></a>
+  <div class="menu-links">
+    <a href="#pacotes">Pacotes</a>
+    <a href="#por-que">Por que a VIVA</a>
+    <a href="#clientes">Clientes</a>
+  </div>
+  <a class="botao botao-zap" href="#monte" data-zap>Monte sua viagem</a>
+</nav>
+
+<main>
+
+<!-- ============ CENA 1 — TOPO: palavra gigante + recorte na frente; o destino muda o mundo inteiro ============ -->
+<header class="topo" id="topo">
+  <div class="topo-sol" aria-hidden="true"></div>
+
+  <p class="palavra" id="palavra" aria-hidden="true" style="--n:4"><span>V</span><span>I</span><span>V</span><span>A</span></p>
+
+  <div class="recortes" aria-live="polite">
+    <img class="recorte ativo" data-d="viva" data-inteiro src="img/aviao.webp" alt="Avião da VIVA decolando" width="1000" height="1000" fetchpriority="high">
+    <img class="recorte" data-d="nordeste" data-inteiro src="img/destino-nordeste.webp" alt="Farol da Barra e coqueiro, Nordeste" width="1000" height="1320" loading="lazy">
+    <img class="recorte" data-d="serra" data-inteiro src="img/destino-serra.webp" alt="Catedral de Pedra, Serra Gaúcha" width="1000" height="1320" loading="lazy">
+    <img class="recorte" data-d="europa" data-inteiro src="img/destino-europa.webp" alt="Torre Eiffel, Europa" width="1000" height="1320" loading="lazy">
+    <img class="recorte" data-d="caribe" data-inteiro src="img/destino-caribe.webp" alt="Coqueiros com rede, Caribe" width="1000" height="1320" loading="lazy">
+    <img class="recorte" data-d="orlando" data-inteiro src="img/destino-orlando.webp" alt="Montanha-russa, Orlando" width="1000" height="1320" loading="lazy">
+  </div>
+
+  <div class="topo-texto">
+    <h1 class="topo-titulo">Escolha o destino. <em>A gente faz você viver a viagem.</em></h1>
+    <p class="topo-frase" id="topo-frase">Atendimento personalizado do primeiro "oi" até a volta pra casa.</p>
+    <a class="botao botao-sol" href="#monte">Faça sua cotação</a>
+  </div>
+
+  <div class="seletor" role="group" aria-label="Escolher destino">
+    <button type="button" data-d="nordeste" aria-pressed="false"><img src="img/mini-nordeste.webp" alt="" width="44" height="44" loading="lazy"><span>Nordeste</span></button>
+    <button type="button" data-d="serra" aria-pressed="false"><img src="img/mini-serra.webp" alt="" width="44" height="44" loading="lazy"><span>Serra Gaúcha</span></button>
+    <button type="button" data-d="europa" aria-pressed="false"><img src="img/mini-europa.webp" alt="" width="44" height="44" loading="lazy"><span>Europa</span></button>
+    <button type="button" data-d="caribe" aria-pressed="false"><img src="img/mini-caribe.webp" alt="" width="44" height="44" loading="lazy"><span>Caribe</span></button>
+    <button type="button" data-d="orlando" aria-pressed="false"><img src="img/mini-orlando.webp" alt="" width="44" height="44" loading="lazy"><span>Orlando</span></button>
+  </div>
+</header>
+
+<!-- ============ CENA 2 — PACOTES: o aviãozinho percorre a rota e pousa em cada cartão ============ -->
+<section class="pacotes" id="pacotes">
+  <div class="secao-topo">
+    <p class="mao">aperte o cinto…</p>
+    <h2 class="titulo">Pra onde a VIVA <em>te leva</em></h2>
+    <p class="secao-sub">Role a página e acompanhe o voo. Cada parada é um pacote montado pela gente.</p>
+  </div>
+
+  <div class="rota" id="rota">
+    <svg class="rota-svg" id="rota-svg" aria-hidden="true" focusable="false">
+      <defs><mask id="rota-mascara" maskUnits="userSpaceOnUse"><path id="rota-feito" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round"/></mask></defs>
+      <path id="rota-base" class="rota-base" fill="none"/>
+      <path id="rota-cor" class="rota-cor" fill="none" mask="url(#rota-mascara)"/>
+    </svg>
+    <div class="aviaozinho" id="aviaozinho" aria-hidden="true">
+      <svg viewBox="0 0 64 64" width="56" height="56"><g transform="rotate(90 32 32)"><path d="M32 4c2.6 0 4 2.4 4 5.4v15.3l20 11.6v5.6l-20-6.1v11.4l6 4.6V56l-10-3-10 3v-4.2l6-4.6V35.8l-20 6.1v-5.6l20-11.6V9.4C28 6.4 29.4 4 32 4z" fill="#fff" stroke="#10285a" stroke-width="2.4" stroke-linejoin="round"/><path d="M36 26l18 10.5v3.4L36 34.6z" fill="#f39a1e"/><path d="M28 26L10 36.5v3.4l18-5.3z" fill="#f39a1e"/></g></svg>
+    </div>
+
+    <!-- [TROQUE] dias, o que inclui e preço: só dados reais enviados pela VIVA -->
+    <article class="cartao" data-d="nordeste" style="--cor:#0aa5a8">
+      <span class="pino" aria-hidden="true"></span>
+      <div class="cartao-foto"><img src="img/pacote-nordeste.webp" alt="Piscinas naturais de Porto de Galinhas" width="1024" height="768" loading="lazy"></div>
+      <span class="carimbo" aria-hidden="true"><b>REC</b>pousou!</span>
+      <div class="cartao-corpo">
+        <p class="cartao-sobre">Nordeste · Porto de Galinhas</p>
+        <h3>Mar turquesa e piscinas naturais</h3>
+        <p class="cartao-dias"><span class="troque">[TROQUE] X dias / X noites</span></p>
+        <ul class="inclui">
+          <li class="troque">[TROQUE] o que inclui (aéreo, hotel…)</li>
+        </ul>
+        <p class="preco">a partir de <b><span class="troque">R$ [TROQUE]</span></b></p>
+        <a class="botao botao-cartao" href="#monte" data-escolhe="Nordeste">Quero esse</a>
+      </div>
+    </article>
+
+    <article class="cartao" data-d="serra" style="--cor:#4f6a2a">
+      <span class="pino" aria-hidden="true"></span>
+      <div class="cartao-foto"><img src="img/pacote-serra.webp" alt="Lago Negro em Gramado" width="1024" height="768" loading="lazy"></div>
+      <span class="carimbo" aria-hidden="true"><b>POA</b>pousou!</span>
+      <div class="cartao-corpo">
+        <p class="cartao-sobre">Serra Gaúcha · Gramado e Canela</p>
+        <h3>Friozinho, chocolate e paisagem</h3>
+        <p class="cartao-dias"><span class="troque">[TROQUE] X dias / X noites</span></p>
+        <ul class="inclui">
+          <li class="troque">[TROQUE] o que inclui (aéreo, hotel…)</li>
+        </ul>
+        <p class="preco">a partir de <b><span class="troque">R$ [TROQUE]</span></b></p>
+        <a class="botao botao-cartao" href="#monte" data-escolhe="Serra Gaúcha">Quero esse</a>
+      </div>
+    </article>
+
+    <article class="cartao" data-d="europa" style="--cor:#2f78c4">
+      <span class="pino" aria-hidden="true"></span>
+      <div class="cartao-foto"><img src="img/pacote-europa.webp" alt="Rua de Paris com a Torre Eiffel ao fundo" width="1024" height="768" loading="lazy"></div>
+      <span class="carimbo" aria-hidden="true"><b>CDG</b>pousou!</span>
+      <div class="cartao-corpo">
+        <p class="cartao-sobre">Europa · Paris</p>
+        <h3>Cafés, museus e a Torre ao fundo</h3>
+        <p class="cartao-dias"><span class="troque">[TROQUE] X dias / X noites</span></p>
+        <ul class="inclui">
+          <li class="troque">[TROQUE] o que inclui (aéreo, hotel…)</li>
+        </ul>
+        <p class="preco">a partir de <b><span class="troque">R$ [TROQUE]</span></b></p>
+        <a class="botao botao-cartao" href="#monte" data-escolhe="Europa">Quero esse</a>
+      </div>
+    </article>
+
+    <article class="cartao" data-d="caribe" style="--cor:#0077b6">
+      <span class="pino" aria-hidden="true"></span>
+      <div class="cartao-foto"><img src="img/pacote-caribe.webp" alt="Praia de Punta Cana com coqueiros" width="1024" height="768" loading="lazy"></div>
+      <span class="carimbo" aria-hidden="true"><b>PUJ</b>pousou!</span>
+      <div class="cartao-corpo">
+        <p class="cartao-sobre">Caribe · Punta Cana</p>
+        <h3>Areia branca e água de piscina</h3>
+        <p class="cartao-dias"><span class="troque">[TROQUE] X dias / X noites</span></p>
+        <ul class="inclui">
+          <li class="troque">[TROQUE] o que inclui (aéreo, hotel…)</li>
+        </ul>
+        <p class="preco">a partir de <b><span class="troque">R$ [TROQUE]</span></b></p>
+        <a class="botao botao-cartao" href="#monte" data-escolhe="Caribe">Quero esse</a>
+      </div>
+    </article>
+
+    <article class="cartao" data-d="orlando" style="--cor:#6a2c91">
+      <span class="pino" aria-hidden="true"></span>
+      <div class="cartao-foto"><img src="img/pacote-orlando.webp" alt="Parque temático à noite com fogos" width="1024" height="768" loading="lazy"></div>
+      <span class="carimbo" aria-hidden="true"><b>MCO</b>pousou!</span>
+      <div class="cartao-corpo">
+        <p class="cartao-sobre">Orlando · Parques</p>
+        <h3>Montanha-russa, fogos e família</h3>
+        <p class="cartao-dias"><span class="troque">[TROQUE] X dias / X noites</span></p>
+        <ul class="inclui">
+          <li class="troque">[TROQUE] o que inclui (aéreo, hotel…)</li>
+        </ul>
+        <p class="preco">a partir de <b><span class="troque">R$ [TROQUE]</span></b></p>
+        <a class="botao botao-cartao" href="#monte" data-escolhe="Orlando">Quero esse</a>
+      </div>
+    </article>
+  </div>
+  <p class="pacotes-nota">Não achou seu destino? <a href="#monte">Fala com a gente</a>: escolha o destino e encontramos o melhor preço.</p>
+</section>
+
+<!-- ============ CENA 3 — POR QUE A VIVA ============ -->
+<section class="por-que" id="por-que">
+  <div class="secao-topo">
+    <p class="mao">de quem vive viajando</p>
+    <h2 class="titulo">Por que viajar <em>com a VIVA</em></h2>
+  </div>
+  <div class="motivos">
+    <article class="motivo" data-revela>
+      <div class="motivo-ico ico-chat" aria-hidden="true">
+        <span class="balao b1"></span><span class="balao b2"><i></i><i></i><i></i></span>
+      </div>
+      <h3>Atendimento personalizado</h3>
+      <p>Uma pessoa de verdade monta a viagem com você, do seu jeito e no seu orçamento.</p>
+    </article>
+    <article class="motivo" data-revela style="--atraso:120ms">
+      <div class="motivo-ico ico-parcela" aria-hidden="true">
+        <span class="moeda m1"></span><span class="moeda m2"></span><span class="moeda m3"></span><span class="moeda m4"></span>
+      </div>
+      <h3>Parcelamento que cabe</h3>
+      <p>Divida a viagem em parcelas e comece a planejar agora, sem apertar o mês. <span class="troque">[TROQUE] condições reais</span></p>
+    </article>
+    <article class="motivo" data-revela style="--atraso:240ms">
+      <div class="motivo-ico ico-suporte" aria-hidden="true">
+        <span class="globo"></span><span class="sinal"></span>
+      </div>
+      <h3>Suporte durante a viagem</h3>
+      <p>Imprevisto no meio do caminho? A VIVA continua com você até a volta pra casa.</p>
+    </article>
+  </div>
+</section>
+
+<!-- ============ CENA 4 — CLIENTES (carrossel) ============ -->
+<section class="clientes" id="clientes">
+  <div class="secao-topo">
+    <p class="mao">quem já foi, viveu</p>
+    <h2 class="titulo">Clientes VIVA <em>pelo mundo</em></h2>
+  </div>
+  <div class="carrossel-moldura">
+    <button class="seta seta-esq" type="button" aria-label="Fotos anteriores" data-seta="-1">‹</button>
+    <!-- [TROQUE] fotos reais do destaque "Clientes" do Instagram (com autorização de cada cliente) -->
+    <ul class="carrossel" id="carrossel">
+      <li class="polaroid" style="--g:-3deg"><div class="polaroid-foto vazio"><span>[TROQUE] foto de cliente</span></div><p>Nome · Destino</p></li>
+      <li class="polaroid" style="--g:2deg"><div class="polaroid-foto vazio"><span>[TROQUE] foto de cliente</span></div><p>Nome · Destino</p></li>
+      <li class="polaroid" style="--g:-1.5deg"><div class="polaroid-foto vazio"><span>[TROQUE] foto de cliente</span></div><p>Nome · Destino</p></li>
+      <li class="polaroid" style="--g:3deg"><div class="polaroid-foto vazio"><span>[TROQUE] foto de cliente</span></div><p>Nome · Destino</p></li>
+      <li class="polaroid" style="--g:-2.5deg"><div class="polaroid-foto vazio"><span>[TROQUE] foto de cliente</span></div><p>Nome · Destino</p></li>
+      <li class="polaroid" style="--g:1.5deg"><div class="polaroid-foto vazio"><span>[TROQUE] foto de cliente</span></div><p>Nome · Destino</p></li>
+    </ul>
+    <button class="seta seta-dir" type="button" aria-label="Próximas fotos" data-seta="1">›</button>
+  </div>
+</section>
+
+<!-- ============ CENA 5 — INSTAGRAM ============ -->
+<section class="insta" id="insta">
+  <div class="insta-cabeca">
+    <img src="img/logo.jpg" alt="" width="64" height="64">
+    <div>
+      <p class="insta-nome">@vivaagenciadeturismo</p>
+      <p class="insta-bio">✈️ Escolha o destino e encontraremos o melhor preço · 🧳 Atendimento personalizado</p>
+    </div>
+    <a class="botao botao-insta" href="https://www.instagram.com/vivaagenciadeturismo/" target="_blank" rel="noopener">Seguir no Instagram</a>
+  </div>
+  <!-- [TROQUE] últimos posts do feed (salvar as imagens dos posts em img/insta-1..6) -->
+  <div class="insta-grade">
+    <a href="https://www.instagram.com/vivaagenciadeturismo/" target="_blank" rel="noopener" class="insta-post vazio"><span>[TROQUE] post</span></a>
+    <a href="https://www.instagram.com/vivaagenciadeturismo/" target="_blank" rel="noopener" class="insta-post vazio"><span>[TROQUE] post</span></a>
+    <a href="https://www.instagram.com/vivaagenciadeturismo/" target="_blank" rel="noopener" class="insta-post vazio"><span>[TROQUE] post</span></a>
+    <a href="https://www.instagram.com/vivaagenciadeturismo/" target="_blank" rel="noopener" class="insta-post vazio"><span>[TROQUE] post</span></a>
+    <a href="https://www.instagram.com/vivaagenciadeturismo/" target="_blank" rel="noopener" class="insta-post vazio"><span>[TROQUE] post</span></a>
+    <a href="https://www.instagram.com/vivaagenciadeturismo/" target="_blank" rel="noopener" class="insta-post vazio"><span>[TROQUE] post</span></a>
+  </div>
+</section>
+
+<!-- ============ CENA 6 — MONTE SUA VIAGEM (chamada única: WhatsApp) ============ -->
+<section class="monte" id="monte">
+  <div class="monte-caixa">
+    <p class="mao">bora?</p>
+    <h2 class="titulo titulo-grande">Monte sua viagem</h2>
+    <p class="secao-sub">Três toques e a sua mensagem já vai prontinha pro WhatsApp da VIVA.</p>
+
+    <form class="monte-form" id="monte-form" action="https://wa.me/" method="get" target="_blank">
+      <fieldset>
+        <legend><b>1</b> Pra onde?</legend>
+        <div class="chips">
+          <label><input type="radio" name="destino" value="Nordeste" checked><span>Nordeste</span></label>
+          <label><input type="radio" name="destino" value="Serra Gaúcha"><span>Serra Gaúcha</span></label>
+          <label><input type="radio" name="destino" value="Europa"><span>Europa</span></label>
+          <label><input type="radio" name="destino" value="Caribe"><span>Caribe</span></label>
+          <label><input type="radio" name="destino" value="Orlando"><span>Orlando</span></label>
+          <label><input type="radio" name="destino" value="Outro destino"><span>Outro</span></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend><b>2</b> Quando?</legend>
+        <select name="quando" aria-label="Mês da viagem">
+          <option>Ainda não sei</option>
+          <option>Janeiro</option><option>Fevereiro</option><option>Março</option><option>Abril</option>
+          <option>Maio</option><option>Junho</option><option>Julho</option><option>Agosto</option>
+          <option>Setembro</option><option>Outubro</option><option>Novembro</option><option>Dezembro</option>
+        </select>
+      </fieldset>
+      <fieldset>
+        <legend><b>3</b> Quantas pessoas?</legend>
+        <div class="contador">
+          <button type="button" data-conta="-1" aria-label="Menos uma pessoa">−</button>
+          <output id="pessoas" name="pessoas">2</output>
+          <button type="button" data-conta="1" aria-label="Mais uma pessoa">+</button>
+        </div>
+      </fieldset>
+
+      <div class="bilhete" aria-live="polite">
+        <p class="bilhete-rotulo">Sua mensagem</p>
+        <p class="bilhete-texto" id="bilhete-texto">Olá, VIVA! Quero montar minha viagem: Nordeste, ainda não sei a data, 2 pessoas.</p>
+      </div>
+
+      <a class="botao botao-zap botao-grande" id="botao-whatsapp" href="https://wa.me/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 1.9s.8 2.2.9 2.4c.1.2 1.6 2.5 4 3.5 1.5.6 2.1.7 2.8.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.4z"/></svg>
+        Chamar no WhatsApp
+      </a>
+      <p class="monte-nota"><span class="troque">[TROQUE] número de WhatsApp da VIVA</span></p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="rodape">
+  <p class="rodape-palavra" aria-hidden="true">VIVA</p>
+  <div class="rodape-linha">
+    <img src="img/logo.jpg" alt="VIVA Viagens" width="56" height="56">
+    <p>VIVA Viagens · Agência de Viagens<br><a href="https://www.instagram.com/vivaagenciadeturismo/" target="_blank" rel="noopener">@vivaagenciadeturismo</a></p>
+    <p class="rodape-nota">Imagens ilustrativas. Valores e condições sujeitos a disponibilidade.</p>
+  </div>
+</footer>
+
+<a class="zap-flutuante" href="#monte" aria-label="Monte sua viagem no WhatsApp">
+  <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>
+</a>
+
+<script src="app.js" defer></script>
+</body>
+</html>
